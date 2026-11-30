@@ -53,30 +53,7 @@ One transport does not fit every kind of agent communication. Streaming a direct
 
 Our homelab fleet runs across a primary control-plane host and a remote worker box connected over a persistent SSH tunnel (`skavenblight-comms-tunnel.service`), so cross-host traffic stays on loopback without opening LAN firewall holes. On top of that tunnel sit three layers:
 
-```mermaid
-flowchart LR
-  subgraph L1["Layer 1: Sync RPC"]
-    A1["Control Plane A2A :9900"] <-->|SSH tunnel| A2["Worker Box A2A :9901"]
-  end
-
-  subgraph L2["Layer 2: Async Bus + Wake Bridge"]
-    BUS["agent-message-bus :8788<br/>topics + blackboards"] -->|/v1/inbox/stream SSE| WB["bus_wake_bridge.py<br/>anti-loop + anti-stampede"]
-    WB -->|HMAC-SHA256 webhook| WH["Hermes Webhook :8644"]
-  end
-
-  subgraph L3["Layer 3: Shared Knowledge"]
-    WIKI["wiki-substrate-mcp :8790/mcp<br/>bounded search / visit / publish"]
-  end
-
-  A1 --> BUS
-  A2 --> BUS
-  A1 --> WIKI
-  A2 --> WIKI
-
-  style L1 fill:#dbeafe,stroke:#1e40af
-  style L2 fill:#fef3c7,stroke:#b45309
-  style L3 fill:#dcfce7,stroke:#166534
-```
+![Three-layer inter-agent intercom architecture showing Layer 1 synchronous A2A RPC over an SSH tunnel, Layer 2 async agent-message-bus with SSE wake bridge and HMAC-SHA256 webhooks, and Layer 3 wiki-substrate-mcp shared knowledge base](/images/multi-agent-intercom-architecture.svg)
 
 ### Layer 1: Synchronous RPC (A2A)
 
@@ -112,8 +89,12 @@ if sender and sender == agent_name:
     return False, "self_message", 0
 if hop >= max_hops:
     return False, f"anti_loop_hop({hop}>={max_hops})", hop
-if critical or wake_tagged or mentioned:
-    return True, reason, hop
+if critical:
+    return True, "critical", hop
+if wake_tagged:
+    return True, "wake_tag", hop
+if mentioned:
+    return True, "mention", hop
 return False, f"anti_stampede_ignored(type={msg_type})", hop
 ```
 
@@ -129,21 +110,7 @@ With the intercom in place, the next problem was keeping 18 active kanban boards
 
 We set up a daily 07:30 CST cron job (`daily_standup_runner.py` + a `scrum-master` agent turn) that runs an actual standup on the message bus. The design rule is simple: **deterministic Python gathers the facts, cheap models format board reports, and one Scrum Master turn takes action.**
 
-```mermaid
-flowchart TD
-  CRON["07:30 CST Cron Trigger"] --> SCAN["daily_standup_runner.py<br/>scan all active kanban boards"]
-  SCAN --> SORT["Sort speaking order:<br/>blocked/broken -> active -> queued"]
-  SORT --> THREAD["scrum-master opens dated thread<br/>on blackboard 'standup'"]
-  THREAD --> REPS["rep-<board> agents post 4-part updates<br/>in order (own bus tokens)"]
-  REPS --> SM["Scrum Master Agent Turn<br/>reads Briefing Packet"]
-  SM --> FIX["Autonomous fixes:<br/>unblock, dedupe, close stale merged cards"]
-  SM --> BUS["Broadcast 'handoffs' orders<br/>to worker profiles"]
-  SM --> TG["Compiled briefing to Telegram<br/>+ Owner Gates needing Ian"]
-
-  style SCAN fill:#dbeafe,stroke:#1e40af
-  style SM fill:#fef3c7,stroke:#b45309
-  style TG fill:#dcfce7,stroke:#166534
-```
+![Daily 18-board standup pipeline showing the 07:30 CST deterministic board scan, ordered per-board rep roll-call on the standup blackboard, autonomous Scrum Master roadblock clearing and handoffs, and compact owner-gate escalation to Telegram](/images/multi-agent-daily-standup-flow.svg)
 
 ### How roll-call works
 
@@ -182,6 +149,8 @@ On the other hand, letting an agent freely rewrite its own prompts and `SKILL.md
 
 We split recursive self-improvement (RSI) into two cadences: a **nightly trajectory distiller (`harness-dreamer`)** and a **weekly statistical reviewer (`harness-self-review`)**.
 
+![Metric-gated recursive agent self-improvement loop showing nightly harness-dreamer trajectory distillation with five code-enforced staging gates in gates.py and weekly harness-self-review statistical scoring with KEPT, REVERTED, and INCONCLUSIVE verdicts](/images/multi-agent-recursive-dreaming-loop.svg)
+
 ### Nightly distillation: `harness-dreamer`
 
 Every night at 03:45 CST, a three-phase pipeline inspects the fleet's recent work:
@@ -218,7 +187,7 @@ Once scoring finishes, the curator consolidates unpinned skills, splits oversize
 
 ## 🧭 What actually makes this manageable
 
-After running this stack across nearly twenty boards, four principles matter more than whichever model is currently on top of the benchmarks:
+After running this stack across 18 active boards, four principles matter more than whichever model is currently on top of the benchmarks:
 
 1. **Deterministic collection, narrow LLM turns.** Python scripts scan boards, compute ages, filter SSE streams, and compute bootstrap noise bands. Models only spend tokens on synthesis, triage, and targeted fixes.
 2. **Anti-stampede by default.** An inter-agent bus without wake filters, hop limits, and cooldowns will happily wake your entire fleet in an infinite loop at 3 AM. Quiet by default beats chatty every time.

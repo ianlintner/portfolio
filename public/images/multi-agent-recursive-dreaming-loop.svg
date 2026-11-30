@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1200" height="660" viewBox="0 0 1200 660" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Metric-Gated Recursive Agent Self-Improvement Loop</title>
+  <desc id="desc">Diagram showing the nightly harness-dreamer pipeline with five hard staging gates in gates.py and the weekly harness-self-review statistical scoring loop with KEPT, REVERTED, and INCONCLUSIVE verdicts.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="660" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#141933" />
+      <stop offset="100%" stop-color="#0b1324" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1" />
+    </pattern>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa" />
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
+    </marker>
+    <style>
+      .h1 { font-family: 'Noto Sans', 'Liberation Sans', sans-serif; font-weight: 700; fill: #f8fafc; }
+      .sub { font-family: 'Noto Sans', 'Liberation Sans', sans-serif; font-weight: 400; fill: #94a3b8; }
+      .badge { font-family: 'Liberation Mono', monospace; font-weight: 700; font-size: 12.5px; }
+      .card-title { font-family: 'Noto Sans', 'Liberation Sans', sans-serif; font-weight: 700; font-size: 17px; fill: #f1f5f9; }
+      .card-body { font-family: 'Noto Sans', 'Liberation Sans', sans-serif; font-weight: 400; font-size: 13.5px; fill: #cbd5e1; }
+      .card-dim { font-family: 'Noto Sans', 'Liberation Sans', sans-serif; font-weight: 400; font-size: 12.5px; fill: #94a3b8; }
+      .mono { font-family: 'Liberation Mono', monospace; font-weight: 700; font-size: 12px; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="660" rx="20" fill="url(#bg)" />
+  <rect width="1200" height="660" rx="20" fill="url(#grid)" />
+
+  <!-- Header -->
+  <text x="56" y="54" class="h1" font-size="28">Recursive Self-Improvement Without Prompt Bloat</text>
+  <text x="56" y="82" class="sub" font-size="15">Nightly trajectory distillation proposes bounded skill patches; weekly statistical review keeps wins and prunes noise</text>
+
+  <!-- TOP BAND: NIGHTLY HARNESS-DREAMER -->
+  <rect x="48" y="108" width="1104" height="252" rx="16" fill="#171630" fill-opacity="0.9" stroke="#8b5cf6" stroke-opacity="0.55" stroke-width="1.5" />
+  <rect x="68" y="122" width="290" height="26" rx="13" fill="#8b5cf6" fill-opacity="0.22" stroke="#a78bfa" stroke-opacity="0.6" stroke-width="1" />
+  <text x="213" y="140" text-anchor="middle" class="badge" fill="#c4b5fd">NIGHTLY 03:45 CST · HARNESS-DREAMER</text>
+
+  <!-- Phase 1: Light -->
+  <rect x="68" y="164" width="224" height="174" rx="12" fill="#0b1220" stroke="#a78bfa" stroke-width="1.5" />
+  <text x="86" y="192" class="card-title">1. Light Precheck</text>
+  <text x="86" y="212" class="mono" fill="#c4b5fd">$0 stdlib · read-only DBs</text>
+  <text x="86" y="238" class="card-body">• Scans kanban + sessions</text>
+  <text x="86" y="260" class="card-body">• Splits infra vs model bugs</text>
+  <text x="86" y="282" class="card-body">• Contrastive recoveries</text>
+  <text x="86" y="304" class="card-dim">Quiet? Exits without LLM</text>
+
+  <line x1="294" y1="250" x2="320" y2="250" stroke="#a78bfa" stroke-width="2.2" marker-end="url(#arrowPurple)" />
+
+  <!-- Phase 2: REM -->
+  <rect x="326" y="164" width="220" height="174" rx="12" fill="#0b1220" stroke="#a78bfa" stroke-width="1.5" />
+  <text x="344" y="192" class="card-title">2. REM Clustering</text>
+  <text x="344" y="212" class="mono" fill="#c4b5fd">local LLM · $0 marginal</text>
+  <text x="344" y="238" class="card-body">• Groups recurring motifs</text>
+  <text x="344" y="260" class="card-body">• Maps to target skills</text>
+  <text x="344" y="282" class="card-body">• Collects evidence IDs</text>
+  <text x="344" y="304" class="card-dim">Ignores 429 / infra noise</text>
+
+  <line x1="548" y1="250" x2="574" y2="250" stroke="#a78bfa" stroke-width="2.2" marker-end="url(#arrowPurple)" />
+
+  <!-- Phase 3: gates.py -->
+  <rect x="580" y="164" width="290" height="174" rx="12" fill="#1e152a" stroke="#f472b6" stroke-width="1.8" />
+  <text x="598" y="192" class="card-title">3. Hard Staging Gates</text>
+  <text x="598" y="212" class="mono" fill="#f472b6">gates.py (code-enforced)</text>
+  <text x="598" y="236" class="card-body">• Declared metric + direction</text>
+  <text x="598" y="256" class="card-body">• &gt;= 2 distinct task/session IDs</text>
+  <text x="598" y="276" class="card-body">• Zero ID / PR / date leakage</text>
+  <text x="598" y="296" class="card-body">• &gt;=32KB net-zero; &lt;=1200B max</text>
+  <text x="598" y="316" class="card-body">• Max 2 edits per artifact</text>
+
+  <line x1="872" y1="250" x2="898" y2="250" stroke="#a78bfa" stroke-width="2.2" marker-end="url(#arrowPurple)" />
+
+  <!-- Phase 4: Apply + Ledger -->
+  <rect x="904" y="164" width="228" height="174" rx="12" fill="#0b1220" stroke="#a78bfa" stroke-width="1.5" />
+  <text x="922" y="192" class="card-title">4. Audited Apply</text>
+  <text x="922" y="212" class="mono" fill="#c4b5fd">backup + git + JSONL</text>
+  <text x="922" y="238" class="card-body">• Patches SKILL.md</text>
+  <text x="922" y="260" class="card-body">• Updates ~/lab/wiki</text>
+  <text x="922" y="282" class="card-body">• Logs DREAMS.md</text>
+  <text x="922" y="304" class="card-dim">1-command revert ready</text>
+
+  <!-- Connector down to Weekly Band -->
+  <line x1="1018" y1="360" x2="1018" y2="390" stroke="#34d399" stroke-width="2.5" marker-end="url(#arrowGreen)" />
+  <text x="1032" y="381" class="mono" fill="#34d399">skill-edits.jsonl</text>
+
+  <!-- BOTTOM BAND: WEEKLY HARNESS-SELF-REVIEW -->
+  <rect x="48" y="396" width="1104" height="226" rx="16" fill="#0d2224" fill-opacity="0.9" stroke="#10b981" stroke-opacity="0.55" stroke-width="1.5" />
+  <rect x="68" y="410" width="330" height="26" rx="13" fill="#10b981" fill-opacity="0.2" stroke="#34d399" stroke-opacity="0.6" stroke-width="1" />
+  <text x="233" y="428" text-anchor="middle" class="badge" fill="#34d399">WEEKLY SUN 04:15 CST · HARNESS-SELF-REVIEW</text>
+
+  <!-- Snapshot + Bootstrap -->
+  <rect x="68" y="452" width="316" height="148" rx="12" fill="#0b1220" stroke="#10b981" stroke-width="1.5" />
+  <text x="86" y="480" class="card-title">Snapshot &amp; Noise Band</text>
+  <text x="86" y="502" class="mono" fill="#34d399">harness_snapshot + proposal_ledger</text>
+  <text x="86" y="528" class="card-body">• 7d / 28d error &amp; completion rates</text>
+  <text x="86" y="550" class="card-body">• Task-clustered bootstrap bands</text>
+  <text x="86" y="572" class="card-body">• within_noise = true never wins</text>
+
+  <line x1="386" y1="526" x2="416" y2="526" stroke="#34d399" stroke-width="2.5" marker-end="url(#arrowGreen)" />
+
+  <!-- Verdict Group Container -->
+  <rect x="422" y="444" width="718" height="164" rx="14" fill="#0b1220" fill-opacity="0.45" stroke="#334155" stroke-dasharray="6 5" stroke-width="1.2" />
+
+  <!-- Three Verdict Cards -->
+  <rect x="434" y="456" width="214" height="140" rx="12" fill="#06281e" stroke="#10b981" stroke-width="1.8" />
+  <rect x="452" y="470" width="74" height="24" rx="12" fill="#10b981" />
+  <text x="489" y="487" text-anchor="middle" class="badge" fill="#052e16">KEPT</text>
+  <text x="452" y="520" class="card-body">Metric cleared noise</text>
+  <text x="452" y="542" class="card-body">band in target direction</text>
+  <text x="452" y="564" class="card-dim">with zero guard regression.</text>
+
+  <rect x="662" y="456" width="222" height="140" rx="12" fill="#2a141c" stroke="#f43f5e" stroke-width="1.8" />
+  <rect x="680" y="470" width="102" height="24" rx="12" fill="#f43f5e" />
+  <text x="731" y="487" text-anchor="middle" class="badge" fill="#fff1f2">REVERTED</text>
+  <text x="680" y="520" class="card-body">Metric or guard rate</text>
+  <text x="680" y="542" class="card-body">regressed past tolerance.</text>
+  <text x="680" y="564" class="card-dim">Flagged for rollback.</text>
+
+  <rect x="898" y="456" width="230" height="140" rx="12" fill="#241e12" stroke="#f59e0b" stroke-width="1.8" />
+  <rect x="916" y="470" width="134" height="24" rx="12" fill="#f59e0b" />
+  <text x="983" y="487" text-anchor="middle" class="badge" fill="#451a03">INCONCLUSIVE</text>
+  <text x="916" y="520" class="card-body">2x in a row retires edit</text>
+  <text x="916" y="542" class="card-body">and prunes prompt bloat.</text>
+  <text x="916" y="564" class="card-dim">Curator syncs worker copies.</text>
+</svg>
