@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1200" height="620" viewBox="0 0 1200 620" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Daily Multi-Agent Standup Pipeline</title>
+  <desc id="desc">Four-stage workflow showing the 07:30 CST deterministic board scan, ordered per-board rep roll-call on the standup blackboard, autonomous Scrum Master roadblock clearing and handoffs, and compact owner-gate escalation to Telegram.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#141933" />
+      <stop offset="100%" stop-color="#0b1324" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1" />
+    </pattern>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
+    </marker>
+    <style>
+      .h1 { font-family: 'Noto Sans', 'Liberation Sans', sans-serif; font-weight: 700; fill: #f8fafc; }
+      .sub { font-family: 'Noto Sans', 'Liberation Sans', sans-serif; font-weight: 400; fill: #94a3b8; }
+      .step-num { font-family: 'Liberation Mono', monospace; font-weight: 700; font-size: 13px; }
+      .card-title { font-family: 'Noto Sans', 'Liberation Sans', sans-serif; font-weight: 700; font-size: 18px; fill: #f1f5f9; }
+      .card-body { font-family: 'Noto Sans', 'Liberation Sans', sans-serif; font-weight: 400; font-size: 13.5px; fill: #cbd5e1; }
+      .card-dim { font-family: 'Noto Sans', 'Liberation Sans', sans-serif; font-weight: 400; font-size: 12.5px; fill: #a8b8cc; }
+      .mono { font-family: 'Liberation Mono', monospace; font-weight: 700; font-size: 12px; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="620" rx="20" fill="url(#bg)" />
+  <rect width="1200" height="620" rx="20" fill="url(#grid)" />
+
+  <!-- Header -->
+  <text x="56" y="54" class="h1" font-size="28">Daily 18-Board Standup &amp; Autonomous Scrum Master</text>
+  <text x="56" y="82" class="sub" font-size="15">07:30 CST pipeline: deterministic Python gathers facts first, cheap reps report in order, Scrum Master clears debt</text>
+
+  <!-- STEP 1 -->
+  <rect x="48" y="114" width="252" height="334" rx="16" fill="#0f1b33" stroke="#38bdf8" stroke-width="1.8" />
+  <rect x="68" y="132" width="126" height="24" rx="12" fill="#0ea5e9" fill-opacity="0.2" />
+  <text x="131" y="149" text-anchor="middle" class="step-num" fill="#38bdf8">1 · 07:30 SCAN</text>
+  <text x="68" y="186" class="card-title">Deterministic</text>
+  <text x="68" y="209" class="card-title">Board Runner</text>
+  <text x="68" y="234" class="mono" fill="#38bdf8">daily_standup_runner.py</text>
+
+  <line x1="68" y1="252" x2="280" y2="252" stroke="#1e293b" stroke-width="1.5" />
+  <text x="68" y="278" class="card-body">• Discovers active boards</text>
+  <text x="68" y="302" class="card-body">• Counts 24h velocity</text>
+  <text x="68" y="326" class="card-body">• Flags aging (&gt;3d) cards</text>
+  <text x="68" y="350" class="card-body">• Flags duplicate Ready cards</text>
+  <text x="68" y="374" class="card-body">• Sorts blocked/broken 1st</text>
+  <text x="68" y="422" class="card-dim">Pure Python · $0 LLM cost</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="302" y1="280" x2="330" y2="280" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#arrowSlate)" />
+
+  <!-- STEP 2 -->
+  <rect x="336" y="114" width="252" height="334" rx="16" fill="#171730" stroke="#a78bfa" stroke-width="1.8" />
+  <rect x="356" y="132" width="136" height="24" rx="12" fill="#8b5cf6" fill-opacity="0.22" />
+  <text x="424" y="149" text-anchor="middle" class="step-num" fill="#c4b5fd">2 · ROLL-CALL</text>
+  <text x="356" y="186" class="card-title">Per-Board Reps</text>
+  <text x="356" y="209" class="card-title">Post in Order</text>
+  <text x="356" y="234" class="mono" fill="#c4b5fd">rep-&lt;board&gt; · blackboard</text>
+
+  <line x1="356" y1="252" x2="568" y2="252" stroke="#1e293b" stroke-width="1.5" />
+  <text x="356" y="278" class="card-body">• Dedicated token per rep</text>
+  <text x="356" y="302" class="card-body">• 4-part update (&lt;120w):</text>
+  <text x="370" y="324" class="card-dim">Yesterday / Today</text>
+  <text x="370" y="344" class="card-dim">Blockers / Needs</text>
+  <text x="356" y="372" class="card-body">• Cheap model + fallback</text>
+  <text x="356" y="422" class="card-dim">Logged on standup thread</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="590" y1="280" x2="618" y2="280" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#arrowSlate)" />
+
+  <!-- STEP 3 -->
+  <rect x="624" y="114" width="256" height="334" rx="16" fill="#211a1e" stroke="#f59e0b" stroke-width="1.8" />
+  <rect x="644" y="132" width="150" height="24" rx="12" fill="#f59e0b" fill-opacity="0.22" />
+  <text x="719" y="149" text-anchor="middle" class="step-num" fill="#fbbf24">3 · SCRUM MASTER</text>
+  <text x="644" y="186" class="card-title">Autonomous</text>
+  <text x="644" y="209" class="card-title">Flow Keeper</text>
+  <text x="644" y="234" class="mono" fill="#fbbf24">scrum-master agent turn</text>
+
+  <line x1="644" y1="252" x2="860" y2="252" stroke="#292524" stroke-width="1.5" />
+  <text x="644" y="278" class="card-body">• Unblocks phantom blocks</text>
+  <text x="644" y="302" class="card-body">• Archives duplicate cards</text>
+  <text x="644" y="326" class="card-body">• Closes stale merged PRs</text>
+  <text x="644" y="350" class="card-body">• Broadcasts handoffs</text>
+  <text x="644" y="374" class="card-body">• Routes idle workers</text>
+  <text x="644" y="422" class="card-dim">Never bypasses CI / approvals</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="882" y1="280" x2="910" y2="280" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#arrowSlate)" />
+
+  <!-- STEP 4 -->
+  <rect x="916" y="114" width="236" height="334" rx="16" fill="#0d2224" stroke="#10b981" stroke-width="1.8" />
+  <rect x="936" y="132" width="144" height="24" rx="12" fill="#10b981" fill-opacity="0.22" />
+  <text x="1008" y="149" text-anchor="middle" class="step-num" fill="#34d399">4 · OWNER GATES</text>
+  <text x="936" y="186" class="card-title">One-Screen</text>
+  <text x="936" y="209" class="card-title">Telegram Brief</text>
+  <text x="936" y="234" class="mono" fill="#34d399">human decisions only</text>
+
+  <line x1="936" y1="252" x2="1132" y2="252" stroke="#134e4a" stroke-width="1.5" />
+  <text x="936" y="278" class="card-body">• 24h velocity summary</text>
+  <text x="936" y="302" class="card-body">• Auto-fixes completed</text>
+  <text x="936" y="326" class="card-body">• Aging bottlenecks</text>
+  <text x="936" y="350" class="card-body">• PR head approvals</text>
+  <text x="936" y="374" class="card-body">• Breaking design calls</text>
+  <text x="936" y="422" class="card-dim">Archived to ~/lab/wiki</text>
+
+  <!-- Bottom Real Run Callout Strip -->
+  <rect x="48" y="476" width="1104" height="106" rx="14" fill="#0b1220" stroke="#334155" stroke-width="1.5" />
+  <text x="76" y="508" class="mono" fill="#34d399">REAL RUN SNAPSHOT (2026-11-29)</text>
+  <text x="76" y="538" class="card-body">18 boards attended  ·  41 cards shipped in 24h  ·  3 phantom blocks cleared  ·  1 duplicate branch race archived  ·  4 stale merged cards closed</text>
+  <text x="76" y="562" class="card-dim">Targeted handoffs sent to oauth-maint, coder-claude, reviewer, and planner-claude — while PR approvals &amp; design calls waited cleanly on Ian.</text>
+</svg>

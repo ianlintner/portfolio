@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1200" height="680" viewBox="0 0 1200 680" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Three-Layer Inter-Agent Intercom Architecture</title>
+  <desc id="desc">Architecture diagram showing Layer 1 synchronous A2A RPC over an SSH tunnel, Layer 2 async agent-message-bus with SSE wake bridge and HMAC-SHA256 webhooks, and Layer 3 wiki-substrate-mcp shared knowledge base.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="680" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#141933" />
+      <stop offset="100%" stop-color="#0b1324" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1" />
+    </pattern>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b" />
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
+    </marker>
+    <style>
+      .h1 { font-family: 'Noto Sans', 'Liberation Sans', sans-serif; font-weight: 700; fill: #f8fafc; }
+      .sub { font-family: 'Noto Sans', 'Liberation Sans', sans-serif; font-weight: 400; fill: #94a3b8; }
+      .layer-lbl { font-family: 'Noto Sans', 'Liberation Sans', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.6px; }
+      .card-title { font-family: 'Noto Sans', 'Liberation Sans', sans-serif; font-weight: 700; font-size: 18px; fill: #f1f5f9; }
+      .card-body { font-family: 'Noto Sans', 'Liberation Sans', sans-serif; font-weight: 400; font-size: 13.5px; fill: #cbd5e1; }
+      .mono { font-family: 'Liberation Mono', monospace; font-weight: 700; font-size: 12.5px; }
+      .edge-lbl { font-family: 'Noto Sans', 'Liberation Sans', sans-serif; font-weight: 600; font-size: 12.5px; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="680" rx="20" fill="url(#bg)" />
+  <rect width="1200" height="680" rx="20" fill="url(#grid)" />
+
+  <!-- Header -->
+  <text x="56" y="54" class="h1" font-size="28">Three-Layer Inter-Agent Intercom</text>
+  <text x="56" y="82" class="sub" font-size="15">Cross-host traffic stays on loopback over a persistent SSH tunnel — no open LAN firewall ports</text>
+
+  <!-- LAYER 1: SYNC RPC -->
+  <rect x="48" y="108" width="1104" height="148" rx="16" fill="#0f1b33" fill-opacity="0.88" stroke="#0ea5e9" stroke-opacity="0.45" stroke-width="1.5" />
+  <rect x="68" y="122" width="176" height="26" rx="13" fill="#0ea5e9" fill-opacity="0.18" stroke="#38bdf8" stroke-opacity="0.6" stroke-width="1" />
+  <text x="156" y="140" text-anchor="middle" class="layer-lbl" fill="#38bdf8">LAYER 1 · SYNC RPC</text>
+
+  <!-- Control Plane A2A -->
+  <rect x="76" y="162" width="320" height="76" rx="12" fill="#0b1220" stroke="#38bdf8" stroke-width="1.5" />
+  <text x="96" y="190" class="card-title">Control Plane Host (A2A)</text>
+  <text x="96" y="212" class="mono" fill="#38bdf8">127.0.0.1:9900</text>
+  <text x="225" y="212" class="card-body">/.well-known/agent-card</text>
+
+  <!-- SSH Tunnel Pill -->
+  <line x1="398" y1="200" x2="788" y2="200" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="8 6" marker-start="url(#arrowBlue)" marker-end="url(#arrowBlue)" />
+  <rect x="478" y="182" width="234" height="34" rx="17" fill="#0b1220" stroke="#38bdf8" stroke-width="1.5" />
+  <text x="595" y="204" text-anchor="middle" class="mono" fill="#7dd3fc">SSH Tunnel (loopback)</text>
+
+  <!-- Remote Worker Box A2A -->
+  <rect x="796" y="162" width="332" height="76" rx="12" fill="#0b1220" stroke="#38bdf8" stroke-width="1.5" />
+  <text x="816" y="190" class="card-title">Remote Worker Box (A2A)</text>
+  <text x="816" y="212" class="mono" fill="#38bdf8">127.0.0.1:9901</text>
+  <text x="945" y="212" class="card-body">streaming RPC endpoint</text>
+
+  <!-- LAYER 2: ASYNC BUS + WAKE BRIDGE -->
+  <rect x="48" y="276" width="1104" height="202" rx="16" fill="#1b1929" fill-opacity="0.88" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1.5" />
+  <rect x="68" y="290" width="320" height="26" rx="13" fill="#f59e0b" fill-opacity="0.18" stroke="#fbbf24" stroke-opacity="0.6" stroke-width="1" />
+  <text x="228" y="308" text-anchor="middle" class="layer-lbl" fill="#fbbf24">LAYER 2 · ASYNC BUS + WAKE BRIDGE</text>
+
+  <!-- Box 2A: agent-message-bus -->
+  <rect x="76" y="330" width="318" height="128" rx="12" fill="#0b1220" stroke="#f59e0b" stroke-width="1.5" />
+  <text x="96" y="358" class="card-title">agent-message-bus</text>
+  <text x="96" y="379" class="mono" fill="#fbbf24">:8788 API  ·  :8789/web/ UI</text>
+  <text x="96" y="405" class="card-body">• 29 agents (per-agent bearer tokens)</text>
+  <text x="96" y="425" class="card-body">• Topics: handoffs, alerts, standup</text>
+  <text x="96" y="445" class="card-body">• Blackboards: standup, decisions</text>
+
+  <!-- Arrow 2A -> 2B -->
+  <line x1="396" y1="394" x2="462" y2="394" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#arrowAmber)" />
+  <text x="429" y="382" text-anchor="middle" class="edge-lbl" fill="#fde68a">SSE</text>
+
+  <!-- Box 2B: bus_wake_bridge.py -->
+  <rect x="470" y="330" width="332" height="128" rx="12" fill="#0b1220" stroke="#f59e0b" stroke-width="1.5" />
+  <text x="490" y="358" class="card-title">bus_wake_bridge.py</text>
+  <text x="490" y="379" class="mono" fill="#fbbf24">/v1/inbox/stream -> guardrails</text>
+  <text x="490" y="405" class="card-body">• Wake only on critical / [WAKE] / @mention</text>
+  <text x="490" y="425" class="card-body">• Anti-loop [hop:N] cap (max_hops = 3)</text>
+  <text x="490" y="445" class="card-body">• Self-filter + cooldown + seeded cursor</text>
+
+  <!-- Arrow 2B -> 2C -->
+  <line x1="804" y1="394" x2="866" y2="394" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#arrowAmber)" />
+  <text x="835" y="382" text-anchor="middle" class="edge-lbl" fill="#fde68a">HMAC</text>
+
+  <!-- Box 2C: Hermes Webhook -->
+  <rect x="874" y="330" width="254" height="128" rx="12" fill="#0b1220" stroke="#f59e0b" stroke-width="1.5" />
+  <text x="894" y="358" class="card-title">Hermes Webhook</text>
+  <text x="894" y="379" class="mono" fill="#fbbf24">127.0.0.1:8644</text>
+  <text x="894" y="405" class="card-body">• Signed generic-V2 payload</text>
+  <text x="894" y="425" class="card-body">• Wakes target agent on demand</text>
+  <text x="894" y="445" class="card-body">• Quiet on routine bus chatter</text>
+
+  <!-- LAYER 3: SHARED KNOWLEDGE SUBSTRATE -->
+  <rect x="48" y="498" width="1104" height="148" rx="16" fill="#0d2224" fill-opacity="0.88" stroke="#10b981" stroke-opacity="0.45" stroke-width="1.5" />
+  <rect x="68" y="512" width="372" height="26" rx="13" fill="#10b981" fill-opacity="0.18" stroke="#34d399" stroke-opacity="0.6" stroke-width="1" />
+  <text x="254" y="530" text-anchor="middle" class="layer-lbl" fill="#34d399">LAYER 3 · SHARED KNOWLEDGE SUBSTRATE</text>
+
+  <!-- Wiki Substrate MCP -->
+  <rect x="76" y="552" width="460" height="76" rx="12" fill="#0b1220" stroke="#10b981" stroke-width="1.5" />
+  <text x="96" y="580" class="card-title">wiki-substrate-mcp</text>
+  <text x="96" y="602" class="mono" fill="#34d399">127.0.0.1:8790/mcp</text>
+  <text x="262" y="602" class="card-body">bounded top-k search + citation rank</text>
+
+  <!-- Arrow 3A -> 3B -->
+  <line x1="538" y1="590" x2="620" y2="590" stroke="#10b981" stroke-width="2.5" marker-start="url(#arrowGreen)" marker-end="url(#arrowGreen)" />
+
+  <!-- Interlinked Wiki Store -->
+  <rect x="628" y="552" width="500" height="76" rx="12" fill="#0b1220" stroke="#10b981" stroke-width="1.5" />
+  <text x="648" y="580" class="card-title">Interlinked Markdown Wiki (~/lab/wiki)</text>
+  <text x="648" y="602" class="card-body">wiki_search · wiki_visit (line-bounded) · wiki_publish · standup archives</text>
+</svg>
