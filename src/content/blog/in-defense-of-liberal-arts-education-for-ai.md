@@ -42,19 +42,23 @@ If you sit down with an AI model and all you can say is "make it cinematic" or "
 
 ## 🎹 They Just Aren't Playing the Keyboard
 
-A lot of people are comfortable with AI as a tool for science, engineering, and office work. Use a model to refactor a backend service, summarize a paper, or explore a dataset, and most folks nod along. The moment someone brings up creative work, the conversation gets weirdly binary. On one side you have people generating piles of zero-effort slop and calling themselves artists. On the other side you have critics arguing that anything touched by AI can never be genuine creative work.
+A lot of people are comfortable with AI as a tool for science, engineering, and office work. Use a model to refactor a backend service, summarize a paper, or explore a dataset, and most folks nod along. The moment someone brings up creative work, the conversation snaps into a rigid binary.
 
-I think both sides miss what is actually happening when someone with real taste and broad knowledge uses these tools.
+Those of us who came up through STEM know that habit well. We get trained to think in booleans: tests pass or fail, types compile or break, a bit is a one or a zero. That mindset is great for writing a compiler and terrible for talking about art. When it leaks into creative debates, you end up with the blanket rule that you can never use AI for any creative pursuit, ever. Honestly, that stance feels immature. There is far more nuance to human creativity than a true/false flag.
+
+Nobody with a straight face is defending the guy who types "write me a song called We All Live in a Yellow Tambourine," downloads the first MP3 that spits out, slaps a generic cover on it, and uploads it hoping to make twenty bucks selling asset swaps. That is not art. That is digital drop-shipping with a copyright headache attached. Using that prompt to condemn every AI-assisted project is like judging all of cinema by a gas-station DVD bin.
+
+My line for genuine creative work is much simpler and much higher: it has to be transformative, directed, and deeply engaged in the act of making. You show up with real emotions, actual ideas, and a genuine desire to share something with other people, rather than trying to pocket $20 off a lazy knockoff.
 
 Think about how creative work has always worked in film, theater, and music. A film director rarely operates the camera crane, sews the wardrobe, builds the set, and plays the cello on the score. A record producer shapes the arrangement, the tempo, the dynamics, and the emotional arc of an album while session musicians put their hands on the instruments. An orchestral conductor never makes a single sound with a bow or a reed.
 
 We have never questioned whether a director, a producer, or a conductor is doing genuine creative work. Their craft lives in vision, taste, historical context, structure, and hundreds of small decisions about what stays in and what gets cut.
 
-When someone brings real ideas, cultural memory, and artistic judgment to an AI collaboration, they are doing creative direction. They just aren't playing the keyboard.
+When someone brings real ideas, emotion, cultural memory, and artistic judgment to an AI collaboration, they are doing creative direction. They just aren't playing the keyboard.
 
 That distinction matters to me. I want more people using AI for weird, personal, genuine creative work: short films, indie games, music experiments, interactive essays, strange little educational tools. Using AI for science and software is great, and I do it every day. Limiting our imagination to productivity spreadsheets and code generation would waste half of what these tools can open up for regular people who have stories and ideas in their heads.
 
-The catch is simple: you can only direct what you understand well enough to judge. If you have never studied rhythm, melody, or arrangement, you cannot steer an AI past elevator music. If you have never read widely or struggled through rewriting your own prose, you cannot tell when an AI draft sounds fake. The broad education is what makes the creative work real instead of accidental.
+This is also where a liberal arts education earns its keep twice over. First, the humanities, literature, and the arts train you to sit with nuance instead of flattening every question into a STEM-style binary. Second, you can only direct what you understand well enough to judge. If you have never studied rhythm, melody, or arrangement, you cannot steer an AI past elevator music. If you have never read widely or struggled through rewriting your own prose, you cannot tell when an AI draft sounds fake. The broad education is what separates real creative direction from a Yellow Tambourine cash grab.
 
 ---
 
