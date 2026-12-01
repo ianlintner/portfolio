@@ -108,11 +108,13 @@ We should fix the cost and the bloat. We should not throw away the curriculum.
 
 In the spirit of honesty, I did not type every sentence of this post by hand. I talked through the thesis, pushed back on drafts, brought in my own background, added the Yellow Tambourine joke, and shaped the argument with an AI collaborator until it said what I meant.
 
-For me, that process is genuinely assistive and empowering. I am neurodivergent. When I try to write a long piece from scratch, impulsivity kicks in and seven thoughts try to leave my brain at the exact same time. Left raw, what hits the page is often a jumbled mess that hides the actual point I was trying to make.
+I also read every single word. I am neurodivergent, and when I try to write a long piece from scratch, impulsivity kicks in and seven thoughts try to leave my brain at the exact same time. Left raw, what hits the page is often a jumbled mess that hides what I was actually trying to say. On the flip side, once hyperfocus and rejection sensitivity (RSD) kick in, I have a clear vision of what I want something to feel like, and I will obsess and iterate until it lands.
 
-Working this way cuts through that friction. It lets me communicate clearly, with less exhaustion, so you can hear what I am actually thinking instead of fighting through the traffic jam in my head. The ideas, the convictions, and the voice are mine. I was in the room steering every turn of the piece. I just used a tool that helps turn seven simultaneous thoughts into a clear sequence of paragraphs.
+For me, working with AI is genuinely assistive and empowering. It cuts through the friction between seven simultaneous thoughts and a clear sequence of paragraphs, so you can hear what I am actually thinking instead of fighting through the traffic jam in my head.
 
-If that sounds like the exact argument I have been making all along, it is.
+In practice, it works a lot like composing music. You do not write a four-piece song vertically, grinding out part one note one, then part two note one, then part three note one down the page. A composer works on one part as a whole, or a section of bars at a time, and then stops to listen. Where an artist goes from there depends on personal preference, the musical style, and the context of the piece. There is no single sacred sequence of keystrokes. What matters is listening closely, reacting honestly, and iterating until the parts fit together.
+
+The ideas, the convictions, and the voice here are mine. I was in the room steering every pass. If that sounds like the exact argument I have been making all along, it is.
 
 ---
 
