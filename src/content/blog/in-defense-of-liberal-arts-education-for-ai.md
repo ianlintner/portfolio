@@ -104,6 +104,18 @@ We should fix the cost and the bloat. We should not throw away the curriculum.
 
 ---
 
+## 🧠 How I Actually Wrote This Post
+
+In the spirit of honesty, I did not type every sentence of this post by hand. I talked through the thesis, pushed back on drafts, brought in my own background, added the Yellow Tambourine joke, and shaped the argument with an AI collaborator until it said what I meant.
+
+For me, that process is genuinely assistive and empowering. I am neurodivergent. When I try to write a long piece from scratch, impulsivity kicks in and seven thoughts try to leave my brain at the exact same time. Left raw, what hits the page is often a jumbled mess that hides the actual point I was trying to make.
+
+Working this way cuts through that friction. It lets me communicate clearly, with less exhaustion, so you can hear what I am actually thinking instead of fighting through the traffic jam in my head. The ideas, the convictions, and the voice are mine. I was in the room steering every turn of the piece. I just used a tool that helps turn seven simultaneous thoughts into a clear sequence of paragraphs.
+
+If that sounds like the exact argument I have been making all along, it is.
+
+---
+
 ## 🌱 Keep the Broad Roots
 
 If we respond to AI by narrowing education down to pure tool training, we are training people to be passive operators who only know how to accept whatever default answer the model prints first. Tools change every eighteen months anyway. Half the specific frameworks I learned early in my career are gone.
