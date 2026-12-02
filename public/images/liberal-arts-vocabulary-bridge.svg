@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1200" height="660" viewBox="0 0 1200 660" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Liberal Arts Foundation as the Language for Directing AI</title>
+  <desc id="desc">Diagram showing broad liberal arts disciplines (writing, film, politics and history, STEM, art and music, humanities, and business) flowing into human intent, taste, and domain language, which directs AI toward both technical systems and genuine creative work.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="660" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1a1e3c" />
+      <stop offset="100%" stop-color="#0c162b" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1" />
+    </pattern>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c084fc" />
+    </marker>
+    <style>
+      .h1 { font-family: 'Noto Sans', 'Liberation Sans', sans-serif; font-weight: 700; fill: #f8fafc; }
+      .sub { font-family: 'Noto Sans', 'Liberation Sans', sans-serif; font-weight: 400; fill: #94a3b8; }
+      .pill { font-family: 'Noto Sans', 'Liberation Sans', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.5px; }
+      .card-title { font-family: 'Noto Sans', 'Liberation Sans', sans-serif; font-weight: 700; font-size: 17px; fill: #f1f5f9; }
+      .card-body { font-family: 'Noto Sans', 'Liberation Sans', sans-serif; font-weight: 400; font-size: 13px; fill: #cbd5e1; }
+      .mono { font-family: 'Liberation Mono', monospace; font-weight: 700; font-size: 12px; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="660" rx="20" fill="url(#bg)" />
+  <rect width="1200" height="660" rx="20" fill="url(#grid)" />
+
+  <!-- Header -->
+  <text x="52" y="54" class="h1" font-size="28">Broad Knowledge Is the Vocabulary for Directing AI</text>
+  <text x="52" y="82" class="sub" font-size="15">A liberal arts base lets you wear the hat a project needs, judge quality, and direct creative or technical work</text>
+
+  <!-- LEFT COLUMN: 7 Discipline Languages -->
+  <rect x="44" y="108" width="360" height="512" rx="16" fill="#0f1b33" fill-opacity="0.85" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.5" />
+  <rect x="64" y="124" width="256" height="26" rx="13" fill="#0ea5e9" fill-opacity="0.18" stroke="#38bdf8" stroke-opacity="0.6" stroke-width="1" />
+  <text x="192" y="142" text-anchor="middle" class="pill" fill="#38bdf8">1 · FOUR-YEAR FOUNDATION</text>
+
+  <!-- Discipline cards -->
+  <rect x="64" y="164" width="320" height="54" rx="10" fill="#0b1220" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1.2" />
+  <text x="82" y="187" class="card-title">Writing &amp; Rhetoric</text>
+  <text x="82" y="206" class="card-body">Voice, argument structure, editing, clarity</text>
+
+  <rect x="64" y="228" width="320" height="54" rx="10" fill="#0b1220" stroke="#f59e0b" stroke-opacity="0.7" stroke-width="1.2" />
+  <text x="82" y="251" class="card-title">Film &amp; Visual Storytelling</text>
+  <text x="82" y="270" class="card-body">Framing, pacing, blocking, lighting, cuts</text>
+
+  <rect x="64" y="292" width="320" height="54" rx="10" fill="#0b1220" stroke="#a855f7" stroke-opacity="0.7" stroke-width="1.2" />
+  <text x="82" y="315" class="card-title">Art &amp; Music</text>
+  <text x="82" y="334" class="card-body">Composition, rhythm, harmony, contrast</text>
+
+  <rect x="64" y="356" width="320" height="54" rx="10" fill="#0b1220" stroke="#10b981" stroke-opacity="0.7" stroke-width="1.2" />
+  <text x="82" y="379" class="card-title">STEM &amp; Systems</text>
+  <text x="82" y="398" class="card-body">Hypotheses, statistics, biology, computing</text>
+
+  <rect x="64" y="420" width="320" height="54" rx="10" fill="#0b1220" stroke="#ec4899" stroke-opacity="0.7" stroke-width="1.2" />
+  <text x="82" y="443" class="card-title">History, Politics &amp; Humanities</text>
+  <text x="82" y="462" class="card-body">Context, institutions, ethics, human motive</text>
+
+  <rect x="64" y="484" width="320" height="54" rx="10" fill="#0b1220" stroke="#f97316" stroke-opacity="0.7" stroke-width="1.2" />
+  <text x="82" y="507" class="card-title">Concrete Business Experience</text>
+  <text x="82" y="526" class="card-body">Audiences, tradeoffs, scope, distribution</text>
+
+  <text x="224" y="582" text-anchor="middle" class="sub" font-size="13">Not mastery of every craft,</text>
+  <text x="224" y="602" text-anchor="middle" class="sub" font-size="13">just fluency in how each craft thinks.</text>
+
+  <!-- Connectors Left -> Center -->
+  <path d="M 404 240 C 436 240, 444 335, 476 335" stroke="#38bdf8" stroke-width="2.5" fill="none" marker-end="url(#arrowCyan)" />
+  <path d="M 404 364 C 436 364, 444 364, 476 364" stroke="#38bdf8" stroke-width="2.5" fill="none" marker-end="url(#arrowCyan)" />
+  <path d="M 404 490 C 436 490, 444 393, 476 393" stroke="#38bdf8" stroke-width="2.5" fill="none" marker-end="url(#arrowCyan)" />
+
+  <!-- CENTER COLUMN: Human Director / Translator -->
+  <rect x="484" y="176" width="300" height="376" rx="18" fill="#151f38" stroke="#38bdf8" stroke-width="2" />
+  <rect x="514" y="198" width="240" height="26" rx="13" fill="#0ea5e9" fill-opacity="0.2" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1" />
+  <text x="634" y="216" text-anchor="middle" class="pill" fill="#7dd3fc">2 · THE HUMAN DIRECTOR</text>
+
+  <text x="634" y="264" text-anchor="middle" class="h1" font-size="22">Intent, Taste &amp;</text>
+  <text x="634" y="292" text-anchor="middle" class="h1" font-size="22">Domain Language</text>
+
+  <rect x="510" y="318" width="248" height="62" rx="10" fill="#0b1220" stroke="#334155" stroke-width="1.2" />
+  <text x="528" y="343" class="card-title" font-size="15">Wear the hat you need</text>
+  <text x="528" y="364" class="card-body">Learn as you go on real roots</text>
+
+  <rect x="510" y="392" width="248" height="62" rx="10" fill="#0b1220" stroke="#334155" stroke-width="1.2" />
+  <text x="528" y="417" class="card-title" font-size="15">Direct AI specifically</text>
+  <text x="528" y="438" class="card-body">Skip generic default prompts</text>
+
+  <rect x="510" y="466" width="248" height="62" rx="10" fill="#0b1220" stroke="#334155" stroke-width="1.2" />
+  <text x="528" y="491" class="card-title" font-size="15">Spot shallow output</text>
+  <text x="528" y="512" class="card-body">Edit, cut, and refine with care</text>
+
+  <!-- Connectors Center -> Right -->
+  <path d="M 784 318 C 814 318, 818 252, 846 252" stroke="#10b981" stroke-width="2.5" fill="none" marker-end="url(#arrowEmerald)" />
+  <path d="M 784 410 C 814 410, 818 468, 846 468" stroke="#c084fc" stroke-width="2.5" fill="none" marker-end="url(#arrowPurple)" />
+
+  <!-- RIGHT COLUMN: AI-Assisted Output -->
+  <rect x="852" y="144" width="308" height="208" rx="16" fill="#0f2424" fill-opacity="0.9" stroke="#10b981" stroke-opacity="0.65" stroke-width="1.5" />
+  <rect x="872" y="164" width="206" height="26" rx="13" fill="#10b981" fill-opacity="0.18" stroke="#34d399" stroke-opacity="0.6" stroke-width="1" />
+  <text x="975" y="182" text-anchor="middle" class="pill" fill="#34d399">3A · SCIENCE &amp; SYSTEMS</text>
+  <text x="872" y="222" class="card-title">Technical &amp; Analytical Work</text>
+  <text x="872" y="250" class="card-body">• Software &amp; architecture specs</text>
+  <text x="872" y="274" class="card-body">• Research, experiments, data</text>
+  <text x="872" y="298" class="card-body">• Verification &amp; edge-case rigor</text>
+  <text x="872" y="328" class="mono" fill="#6ee7b7">Faster iteration, real rigor</text>
+
+  <rect x="852" y="374" width="308" height="216" rx="16" fill="#211735" fill-opacity="0.92" stroke="#a855f7" stroke-opacity="0.7" stroke-width="1.5" />
+  <rect x="872" y="394" width="228" height="26" rx="13" fill="#a855f7" fill-opacity="0.2" stroke="#c084fc" stroke-opacity="0.65" stroke-width="1" />
+  <text x="986" y="412" text-anchor="middle" class="pill" fill="#d8b4fe">3B · GENUINE CREATIVE WORK</text>
+  <text x="872" y="452" class="card-title">Directing Without the Keyboard</text>
+  <text x="872" y="480" class="card-body">• Film, games, audio &amp; music</text>
+  <text x="872" y="504" class="card-body">• Writing, design, storytelling</text>
+  <text x="872" y="528" class="card-body">• Human taste &amp; editorial intent</text>
+  <text x="872" y="560" class="mono" fill="#e9d5ff">Conductor, not button-masher</text>
+</svg>
